@@ -1,0 +1,296 @@
+:root {
+    --primary-color: #4a90e2;
+    --secondary-color: #f39c12;
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --card-back: #2c3e50;
+    --text-color: #333;
+    --success-color: #27ae60;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.game-container {
+    max-width: 1100px;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+}
+
+.main-layout {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.board-section {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.matched-section {
+    flex: 0 0 300px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(74, 144, 226, 0.25);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: left;
+    max-height: 70vh;
+    overflow: auto;
+}
+
+.matched-title {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.matched-list {
+    display: grid;
+    gap: 8px;
+}
+
+.matched-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px;
+    border-radius: 8px;
+    background: white;
+    border: 1px solid rgba(39, 174, 96, 0.25);
+    overflow-x: auto;
+}
+
+.matched-item .en {
+    font-weight: 700;
+    color: #1f3a5f;
+    white-space: nowrap;
+}
+
+.matched-item .zh {
+    font-weight: 700;
+    color: var(--success-color);
+    white-space: nowrap;
+}
+
+header {
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.level-selector {
+    margin: 15px 0;
+    font-size: 1.1rem;
+}
+
+.level-selector select {
+    padding: 8px 12px;
+    font-size: 1rem;
+    border-radius: 5px;
+    border: 1px solid var(--primary-color);
+    background-color: white;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #357abd;
+}
+
+.grid {
+    display: grid;
+    gap: 15px;
+    perspective: 1000px; /* Gives 3D effect to cards */
+}
+
+/* Grid layouts for different levels */
+.grid.level-easy {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.grid.level-medium {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.grid.level-hard {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.card {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card.matched {
+    transform: rotateY(180deg) scale(0.95);
+    opacity: 0;
+    cursor: default;
+    pointer-events: none;
+    transition: all 0.5s ease-out;
+}
+
+.card.matched .card-front {
+    border-color: var(--success-color);
+    background-color: #e8f8f5;
+    color: var(--success-color);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-align: center;
+    overflow: hidden;
+}
+
+.card-face span {
+    display: inline-block;
+    max-width: 100%;
+    white-space: nowrap;
+}
+
+.card-back {
+    background-color: var(--card-back);
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px);
+    border: 2px solid #1a252f;
+}
+
+.card-back::after {
+    content: '?';
+    font-size: 3rem;
+    color: rgba(255,255,255,0.5);
+}
+
+.card-front {
+    background-color: var(--card-bg);
+    transform: rotateY(180deg);
+    border: 2px solid var(--primary-color);
+    color: var(--text-color);
+}
+
+/* Make text smaller if it's a long definition */
+.card-front.definition {
+    font-size: 0.9rem;
+    font-weight: normal;
+}
+
+#victory-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    z-index: 100;
+}
+
+#victory-screen.hidden {
+    display: none;
+}
+
+#victory-screen h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: var(--success-color);
+}
+
+#victory-screen p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 600px) {
+    .main-layout {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .matched-section {
+        width: 100%;
+        flex: 0 0 auto;
+        max-height: none;
+    }
+
+    .grid.level-easy, .grid.level-medium {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+    
+    .grid.level-hard {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+    
+    .card-face {
+        font-size: 0.8rem;
+        padding: 5px;
+    }
+    
+    .card-back::after {
+        font-size: 1.5rem;
+    }
+}

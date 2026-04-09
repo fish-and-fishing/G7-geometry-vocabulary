@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometry Memory Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>Geometry Memory Match</h1>
+            <p>Find the matching pairs of English terms and Chinese meanings!</p>
+            
+            <div class="level-selector">
+                <label for="difficulty">Select Level:</label>
+                <select id="difficulty">
+                    <option value="easy">Easy (6 Pairs)</option>
+                    <option value="medium" selected>Medium (8 Pairs)</option>
+                    <option value="hard">Hard (12 Pairs)</option>
+                </select>
+            </div>
+
+            <div class="stats">
+                <span id="moves">Moves: 0</span>
+                <span id="matches">Matches: 0 / 8</span>
+            </div>
+            <button id="restart-btn">Restart Game</button>
+        </header>
+        
+        <main class="main-layout">
+            <section class="board-section">
+                <div class="grid" id="game-board">
+                    <!-- Cards will be generated here by JavaScript -->
+                </div>
+            </section>
+
+            <aside class="matched-section" aria-label="Matched pairs">
+                <h2 class="matched-title">Matched Pairs</h2>
+                <div id="matched-list" class="matched-list"></div>
+            </aside>
+        </main>
+
+        <div id="victory-screen" class="hidden">
+            <h2>Congratulations!</h2>
+            <p>You matched all pairs in <span id="final-moves">0</span> moves.</p>
+            <button id="play-again-btn">Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
